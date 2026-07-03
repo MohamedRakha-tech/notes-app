@@ -1,0 +1,15 @@
+services:
+  mongo:
+    image: mongo:latest
+    container_name: notes
+    restart: always
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongodata:/data/db
+
+    environment:
+      MONGO_INITDB_DATABASE: notes
+
+volumes:
+  mongodata:
